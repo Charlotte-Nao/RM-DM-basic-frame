@@ -9,7 +9,17 @@
 #include "../LinkageSolution/linkage_solution.h"
 
 float steering_scale = 0.25f;
+float spinning_speed = 1.0f; // 小陀螺目标偏航角速度，rad/s
+float spinning_kp = 1.0f;
 
+void spinning_top(void)
+{
+    float torque = spinning_kp * (spinning_speed - global_data.imu_data.imu_yaw_dot_rad_s);
+
+    // 两轮前进为正，正偏航力矩由左轮减、右轮加形成。
+    global_data.control_data.T_w_l -= torque / 2.0f;
+    global_data.control_data.T_w_r += torque / 2.0f;
+}
 void steering_control(void)
 {
     float torque = global_data.remote_data.rc.ch0 / 660.0f * 4.0f * steering_scale;
@@ -44,6 +54,15 @@ void torque_send(void)
     struct motor_device *wheel_l = motor_get_device("M3508_L");
     struct motor_device *wheel_r = motor_get_device("M3508_R");
 
+    // 从逆解位置控制切回纯力控，关闭关节电机的位置环和速度环。
+    const float zero_kp = 0.0f;
+    struct motor_device *joint_motors[4] = {lf_motor, lb_motor, rf_motor, rb_motor};
+    for (int i = 0; i < 4; ++i)
+    {
+        joint_motors[i]->set_para(joint_motors[i], "POS_KP", &zero_kp);
+        joint_motors[i]->set_para(joint_motors[i], "VEL_KP", &zero_kp);
+    }
+
     float F_l = global_data.control_data.F_l;
     float F_r = global_data.control_data.F_r;
     float T_p_l = global_data.control_data.T_p_l;
@@ -61,6 +80,40 @@ void torque_send(void)
     rb_motor->set_target(rb_motor, 4, 0.0f, 0.0f, 0.0f, global_data.control_data.tao_rb);
 
     // 轮端力矩转换为电机侧力矩，左轮反转为建模正方向。
+    wheel_l->set_target(wheel_l, 4, 0.0f, 0.0f, 0.0f, -global_data.control_data.T_w_l / wheel_transmission);
+    wheel_r->set_target(wheel_r, 4, 0.0f, 0.0f, 0.0f, global_data.control_data.T_w_r / wheel_transmission);
+}
+void pos_send(void)
+{
+    struct motor_device *lf_motor = motor_get_device("DM8009P_LF");
+    struct motor_device *lb_motor = motor_get_device("DM_8009P_LB");
+    struct motor_device *rf_motor = motor_get_device("DM_8009P_RF");
+    struct motor_device *rb_motor = motor_get_device("DM_8009P_RB");
+    struct motor_device *wheel_l = motor_get_device("M3508_L");
+    struct motor_device *wheel_r = motor_get_device("M3508_R");
+
+    // 摆腿、回正用小增益，收腿阶段提高出力。
+    float pos_kp = 3.0f;
+    float vel_kp = 2.0f;
+    if (global_data.climb_stage == 3U)
+    {
+        pos_kp = 10.0f;
+        vel_kp = 4.0f;
+    }
+    struct motor_device *joint_motors[4] = {lf_motor, lb_motor, rf_motor, rb_motor};
+    for (int i = 0; i < 4; ++i)
+    {
+        joint_motors[i]->set_para(joint_motors[i], "POS_KP", &pos_kp);
+        joint_motors[i]->set_para(joint_motors[i], "VEL_KP", &vel_kp);
+    }
+
+    // 目标已包含零偏和传动比，直接按电机侧位置下发。
+    lf_motor->set_target(lf_motor, 1, global_data.control_data.pos_lf);
+    lb_motor->set_target(lb_motor, 1, global_data.control_data.pos_lb);
+    rf_motor->set_target(rf_motor, 1, global_data.control_data.pos_rf);
+    rb_motor->set_target(rb_motor, 1, global_data.control_data.pos_rb);
+
+    // 位控爬阶时轮力矩由 CRclimb 置零。
     wheel_l->set_target(wheel_l, 4, 0.0f, 0.0f, 0.0f, -global_data.control_data.T_w_l / wheel_transmission);
     wheel_r->set_target(wheel_r, 4, 0.0f, 0.0f, 0.0f, global_data.control_data.T_w_r / wheel_transmission);
 }

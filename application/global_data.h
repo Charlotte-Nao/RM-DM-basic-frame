@@ -87,6 +87,10 @@ typedef struct
     volatile float tao_rf;
     volatile float tao_lb;
     volatile float tao_rb;
+    volatile float pos_lf;
+    volatile float pos_lb;
+    volatile float pos_rf;
+    volatile float pos_rb;
     volatile float F_l;
     volatile float F_r;
     volatile float T_w_l;
@@ -114,6 +118,7 @@ typedef struct
     uint8_t save_stage; // 0U未使能， 1U正常状态， 2U收腿. 3U摆腿回正，
     uint8_t self_stage; // 0U异常状态， 1U正常状态, 2U可复位初始姿, 3U复位收腿
     uint8_t last_stage;
+    uint8_t spining_mode;
     uint8_t gimbal_mode; // 0U跟随状态， 1U小陀螺， 2U自瞄状态
 } global_data_t;
 

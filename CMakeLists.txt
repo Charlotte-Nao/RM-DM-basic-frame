@@ -121,6 +121,10 @@ add_executable(${CMAKE_PROJECT_NAME}
         dsp/self_save/self_save.h
         dsp/Gimbal/gimbal.c
         dsp/Gimbal/gimbal.h
+        dsp/ContrarySolve/contrary_solve.c
+        dsp/ContrarySolve/contrary_solve.h
+        dsp/CRClimb/CR_climb.c
+        dsp/CRClimb/CR_climb.h
 )
 
 # Add STM32CubeMX generated sources

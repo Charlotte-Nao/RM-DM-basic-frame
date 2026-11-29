@@ -24,6 +24,7 @@
 #include "../../dsp/FnSolve/fn_solve.h"
 #include "../../dsp/big_jump/big_jump.h"
 #include "../../dsp/climb/climb.h"
+#include "../../dsp/CRClimb/CR_climb.h"
 #include "../../dsp/self_save/self_save.h"
 #include "../../dsp/TraceTracking/trace_tracking.h"
 #include "../../dsp/Gimbal/gimbal.h"
@@ -42,7 +43,6 @@ void test_task(void)
         if (global_data.save_stage == 1U)
         {
             jump_air();
-            // lqr_calculate();
             if (global_data.climb_stage == 0U || global_data.climb_stage == 1U || global_data.save_stage == 1U)
             {
                 trace_tracking_calculate();
@@ -52,11 +52,29 @@ void test_task(void)
             {
                 equalize_phi0();
                 // equalize_roll();
-                steering_control();
+                if (global_data.spining_mode == 1U)
+                {
+                    spinning_top();
+                }
+                else
+                {
+                    steering_control();
+                }
             }
             climb();
+            // collision_test();
         }
+        // if (global_data.save_stage == 1U && global_data.climb_stage >= 2U && global_data.climb_stage <= 4U)
+        // {
+        //     CRclimb();
+        //     pos_send();
+        // }
+        // else
+        // {
+        //     torque_send ();
+        // }
         torque_send ();
+
         gimbal_select();
 
         osDelay(1);

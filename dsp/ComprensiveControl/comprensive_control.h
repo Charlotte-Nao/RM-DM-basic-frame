@@ -5,8 +5,11 @@
 #ifndef DM_COMPRENSIVE_CONTROL_H
 #define DM_COMPRENSIVE_CONTROL_H
 
+void pos_send(void);
 void torque_send(void);
 void equalize_phi0(void);
 void steering_control(void);
 void equalize_roll(void);
+void spinning_top(void);
+
 #endif //DM_COMPRENSIVE_CONTROL_H

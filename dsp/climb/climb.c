@@ -21,8 +21,8 @@ void collision_test()
 
 void phi0_pd(float target_phi0)
 {
-    const float kp = 14.0f;
-    const float kd = 1.0f;
+    const float kp = 18.0f; // 只有底盘时kp = 14,
+    const float kd = 1.5f;  // 只有底盘时kp = 1,
     const float max_out = 40.0f;
 
     float error_l = remainderf(target_phi0 - global_data.middle_data.l_phi0, TWO_PI);
