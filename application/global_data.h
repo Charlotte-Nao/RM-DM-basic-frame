@@ -40,11 +40,14 @@ typedef struct {
 typedef struct
 {
     volatile int16_t pitch_ch3;
+    volatile uint8_t can_tx_data[8]; // 最近成功入队的0x12报文
+    volatile uint8_t can_rx_data[8]; // 最近收到的底盘0x25报文
     volatile float pitch_target_rad; // 世界系Pitch目标，抬头为正
     volatile float pitch_motor_target_rad; // 限位后的电机机械角目标，零位为0
     volatile float shooter_speed_rpm; // 两只摩擦轮的公共目标转速，方向相反
     volatile uint8_t pitch_enabled;
     volatile uint8_t shooter_enabled;
+    volatile uint8_t mode; // 0为失能，1为使能yaw,pitch
 } gimbal_data_t;
 
 typedef struct

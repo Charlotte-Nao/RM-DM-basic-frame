@@ -26,5 +26,11 @@ void gimbal_send(void)
 
     // 0x12前4字节为小端float型Yaw，单位rad，其余4字节补0。
     memcpy(data, &yaw, sizeof(yaw));
-    HAL_FDCAN_AddMessageToTxFifoQ(&hfdcan1, &header, data);
+    if (HAL_FDCAN_AddMessageToTxFifoQ(&hfdcan1, &header, data) == HAL_OK)
+    {
+        for (int i = 0; i < 8; ++i)
+        {
+            global_data.gimbal_data.can_tx_data[i] = data[i];
+        }
+    }
 }

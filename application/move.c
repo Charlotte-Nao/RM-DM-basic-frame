@@ -26,7 +26,7 @@ void move(void)
     {
         // 沿用参考工程方向，ch3为正时降低世界系Pitch目标。
         float pitch_target = global_data.gimbal_data.pitch_target_rad;
-        pitch_target -= global_data.gimbal_data.pitch_ch3 / 660.0f * pitch_speed * dt;
+        pitch_target = pitch_target - global_data.gimbal_data.pitch_ch3 / 660.0f * pitch_speed * dt;
         global_data.gimbal_data.pitch_target_rad = remainderf(pitch_target, TWO_PI);
     }
 

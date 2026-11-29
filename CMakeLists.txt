@@ -99,6 +99,10 @@ add_executable(${CMAKE_PROJECT_NAME}
         application/motor.h
         application/move.c
         application/move.h
+        uart_test/uart_test.c
+        uart_test/uart_test.h
+        application/mode.c
+        application/mode.h
 )
 
 # Add STM32CubeMX generated sources

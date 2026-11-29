@@ -10,7 +10,7 @@
 
 #include "../../bsp/uart/uart.h"
 #include "../../bus/uart/uart_all.h"
-#include "../../application/global_data.h"
+#include "../../uart_test/uart_test.h"
 
 
 
@@ -33,12 +33,9 @@ void uart_task(void)
 
     for (;;)
     {
-        uart1->uart_printf(uart1, "yaw_rad=%.4f pitch_rad=%.4f pitch_target_rad=%.4f motor_target_rad=%.4f ch3=%d\r\n",
-            global_data.imu_data.imu_yaw_rad,
-            global_data.imu_data.imu_pitch_rad,
-            global_data.gimbal_data.pitch_target_rad,
-            global_data.gimbal_data.pitch_motor_target_rad,
-            global_data.gimbal_data.pitch_ch3);
+        imu_test();
+        osDelay(100U);
+        gimbal_test();
 
         osDelay(100U);
     }

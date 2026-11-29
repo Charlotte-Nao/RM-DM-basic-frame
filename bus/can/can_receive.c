@@ -16,8 +16,12 @@ static void can1_dispatch(uint32_t identifier, const uint8_t frame[8])
 {
     switch (identifier) {
     case CAN_GIMBAL_COMMAND_ID:
-        // 底盘0x25前2字节为有符号16位大端序ch3，其余字节暂不使用。
+        for (int i = 0; i < 8; ++i)
+        {
+            global_data.gimbal_data.can_rx_data[i] = frame[i];
+        }
         global_data.gimbal_data.pitch_ch3 = (int16_t)(((uint16_t)frame[0] << 8) | frame[1]);
+        global_data.gimbal_data.mode = frame[2];
         break;
 
     default:
