@@ -7,10 +7,33 @@
 #include "../../device/motor/motor.h"
 #include "../State/state.h"
 #include "../LinkageSolution/linkage_solution.h"
+#include "../math.h"
+#include <math.h>
 
 float steering_scale = 0.25f;
 float spinning_speed = 1.0f; // 小陀螺目标偏航角速度，rad/s
 float spinning_kp = 1.0f;
+float chase_yaw_offset = 0.0f; // 云台与底盘同向时的Yaw编码器角度，rad，待标定
+float chase_kp = 2.0f;
+float chase_kd = 0.5f;
+
+void chassis_chase(void)
+{
+    if (global_data.gimnbal_able != 1U)
+    {
+        return;
+    }
+
+    struct motor_device *yaw_motor = motor_get_device("GM6020_YAW");
+    float position = 0.0f;
+    yaw_motor->get_status(yaw_motor, "POS", &position);
+    // 沿用云台控制中编码器与世界Yaw同向的定义。
+    float yaw_error = remainderf(position - chase_yaw_offset, TWO_PI);
+    float torque = chase_kp * yaw_error - chase_kd * global_data.imu_data.imu_yaw_dot_rad_s;
+
+    global_data.control_data.T_w_l -= torque / 2.0f;
+    global_data.control_data.T_w_r += torque / 2.0f;
+}
 
 void spinning_top(void)
 {

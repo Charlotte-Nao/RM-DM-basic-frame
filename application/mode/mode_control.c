@@ -101,6 +101,7 @@ void mode_control(void)
 
 void send_all_disable(void)
 {
+    global_data.gimnbal_able = 0U;
     for (uint32_t i = 0U; i < Motor_Get_Count(); ++i)
     {
         struct motor_device *motor = motor_instance_get(i);
@@ -166,11 +167,8 @@ void send_all_enable(void)
             dm_8009p_rb->send_enable_cmd(dm_8009p_rb);
         }
 
-        // GM6020_YAW使能
-        struct motor_device *gm6020_yaw = motor_get_device("GM6020_YAW");
-        if (gm6020_yaw != NULL && gm6020_yaw->send_enable_cmd != NULL) {
-            gm6020_yaw->send_enable_cmd(gm6020_yaw);
-        }
+        // 云台Yaw使能由gimbal_chase处理，Pitch通过CAN同步。
+        global_data.gimnbal_able = 1U;
 
         // // MG4005E_STIR使能
         // {

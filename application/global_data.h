@@ -120,6 +120,7 @@ typedef struct
     uint8_t last_stage;
     uint8_t spining_mode;
     uint8_t gimbal_mode; // 0U跟随状态， 1U小陀螺， 2U自瞄状态
+    uint8_t gimnbal_able; // 0U失能，1U使能
 } global_data_t;
 
 extern volatile global_data_t global_data;

@@ -23,9 +23,10 @@ void gimbal_send(int16_t ch3)
     header.TxEventFifoControl = FDCAN_NO_TX_EVENTS;
     header.MessageMarker = 0U;
 
-    // ch3按有符号16位大端序发送，其余6字节补0。
+    // 字节0~1为大端有符号ch3，字节2为云台使能，字节3~7补0。
     data[0] = (uint8_t)(pitch_channel >> 8);
     data[1] = (uint8_t)pitch_channel;
+    data[2] = (global_data.gimnbal_able == 1U) ? 1U : 0U;
     HAL_FDCAN_AddMessageToTxFifoQ(&hfdcan3, &header, data);
 }
 
