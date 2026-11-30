@@ -27,6 +27,11 @@ float lf_offset = 61.081150f  * DEG_TO_RAD;
 float lb_offset = -32.177750f     * DEG_TO_RAD;
 float rf_offset =  (-62.632950f   + 360 * ( - 0 )) * DEG_TO_RAD;
 float rb_offset =  31.434550f     * DEG_TO_RAD;
+// 机械零位标定数据
+// float lf_offset = 61.081150f  * DEG_TO_RAD;
+// float lb_offset = -32.177750f     * DEG_TO_RAD;
+// float rf_offset =  (-62.632950f   + 360 * ( - 0 )) * DEG_TO_RAD;
+// float rb_offset =  31.434550f     * DEG_TO_RAD;
 
 // 传动比
 float transmission = 1.1875f;

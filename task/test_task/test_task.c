@@ -54,11 +54,11 @@ void test_task(void)
                 // equalize_roll();
                 if (global_data.spining_mode == 1U)
                 {
-                    spinning_top();
+                    // spinning_top();
                 }
                 else
                 {
-                    chassis_chase();
+                    // chassis_chase();
                 }
             }
             climb();

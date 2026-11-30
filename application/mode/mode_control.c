@@ -66,6 +66,7 @@ void mode_control(void)
         global_data.jump_stage = 0U;
         global_data.save_stage = 0U;
         global_data.climb_stage = 0U;
+        global_data.self_stage = 0U;
         break;
     case 1U:
         send_all_enable();
