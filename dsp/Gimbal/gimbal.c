@@ -66,7 +66,7 @@ void gimbal_chase(void)
     yaw_motor->get_status(yaw_motor, "POS", &yaw_position);
 
     // 世界系角度误差转换为电机位置目标，闭环和发送由motor_task执行。
-    yaw_motor->set_target(yaw_motor, 1, yaw_position + yaw_error);
+    yaw_motor->set_target(yaw_motor, 1, yaw_position - yaw_error);
 }
 
 void gimbal_select(void)

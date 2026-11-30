@@ -295,7 +295,7 @@ static struct motor_device dm_8009p_rb = {
 //6020yaw实例化
 static const gm6020_pid_config_t gm6020_yaw_pid_config = {
     .position_pid = {
-        .kp = 500.0f,
+        .kp = 300.0f,
         .ki = 0.0f,
         .kd = 0.0f,
         .integral_limit = 10.0f,
@@ -306,9 +306,9 @@ static const gm6020_pid_config_t gm6020_yaw_pid_config = {
         .variable_integration_threshold = 0.0f,
     },
     .velocity_pid = {
-        .kp = 300.0f,
+        .kp = 30.0f,
         .ki = 0.0f,
-        .kd = 2.5f,
+        .kd = 0.05f,
         .integral_limit = 40.0f,
         .output_limit = GM6020_OUTPUT_LIMIT,
         .derivative_filter_alpha = 0.5f,
