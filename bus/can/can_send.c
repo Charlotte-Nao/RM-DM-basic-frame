@@ -27,12 +27,23 @@ void gimbal_send(int16_t ch3)
     data[0] = (uint8_t)(pitch_channel >> 8);
     data[1] = (uint8_t)pitch_channel;
     data[2] = (global_data.gimnbal_able == 1U) ? 1U : 0U;
-    HAL_FDCAN_AddMessageToTxFifoQ(&hfdcan3, &header, data);
+    if (HAL_FDCAN_AddMessageToTxFifoQ(&hfdcan3, &header, data) == HAL_OK)
+    {
+        for (int i = 0; i < 8; ++i)
+        {
+            global_data.gimbal_data.can_tx_data[i] = data[i];
+        }
+    }
 }
 
 void gimbal_receive(const uint8_t frame[8])
 {
     float yaw;
+
+    for (int i = 0; i < 8; ++i)
+    {
+        global_data.gimbal_data.can_rx_data[i] = frame[i];
+    }
 
     // 0x12前4字节为小端float，单位rad，其余4字节保留。
     memcpy(&yaw, frame, sizeof(yaw));

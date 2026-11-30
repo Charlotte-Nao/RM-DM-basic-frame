@@ -12,5 +12,6 @@ void lqr_test(void);
 void Fn_test(void);
 void climb_test(void);
 void save_test(void);
+void gimbal_test(void);
 
 #endif //DM_UART_PRINTF_H

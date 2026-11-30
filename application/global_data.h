@@ -42,6 +42,8 @@ typedef struct
 {
     volatile float gimbal_yaw_rad;
     volatile uint8_t gimbal_yaw_ready; // 已收到云台Yaw反馈
+    volatile uint8_t can_tx_data[8]; // 最近成功入队的CAN3板间0x025报文
+    volatile uint8_t can_rx_data[8]; // 最近收到的CAN3板间0x012报文
 }gimbal_data_t;
 
 typedef struct {
