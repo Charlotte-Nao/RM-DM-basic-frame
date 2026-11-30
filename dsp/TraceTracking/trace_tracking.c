@@ -4,7 +4,11 @@
 
 #include "trace_tracking.h"
 #include "../LQR/lqr.h"
+#include "../ComprensiveControl/comprensive_control.h"
+#include "../../device/motor/motor.h"
+#include "../math.h"
 #include "cmsis_os2.h"
+#include <math.h>
 
 /*
  * 本函数进行遥控器速度跟踪，使用原 K 对六状态误差进行反馈
@@ -31,8 +35,20 @@ void trace_tracking_calculate(void)
     }
     last_tick = now_tick;
 
-    // ch1 的 -660~660 映射到 -1.5~1.5 m/s，正值对应模型前进方向。
+    // ch1满杆对应speed，正值为前进；小陀螺时按云台方向投影。
     float target_x_dot = global_data.remote_data.rc.ch1 * speed / 660.0f;
+    if (global_data.spining_mode == 1U)
+    {
+        struct motor_device *yaw_motor = motor_get_device("GM6020_YAW");
+        float yaw_position = 0.0f;
+        yaw_motor->get_status(yaw_motor, "POS", &yaw_position);
+        float relative_yaw = remainderf(yaw_position - chase_yaw_offset, TWO_PI);
+
+        float forward_speed = target_x_dot;
+        // 沿用原手动转向约定，ch0正值对应向右。
+        float right_speed = global_data.remote_data.rc.ch0 * speed / 660.0f;
+        target_x_dot = forward_speed * cosf(relative_yaw) + right_speed * sinf(relative_yaw);
+    }
     // if (global_data.climb_stage == 2U || global_data.climb_stage == 3U || global_data.climb_stage == 4U)
     // {
     //     target_x_dot = 0.0f;
