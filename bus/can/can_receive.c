@@ -22,6 +22,7 @@ static void can1_dispatch(uint32_t identifier, const uint8_t frame[8])
         }
         global_data.gimbal_data.pitch_ch3 = (int16_t)(((uint16_t)frame[0] << 8) | frame[1]);
         global_data.gimbal_data.mode = frame[2];
+        global_data.gimbal_data.shoot_mode = frame[3];
         break;
 
     default:

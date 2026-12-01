@@ -103,6 +103,8 @@ add_executable(${CMAKE_PROJECT_NAME}
         uart_test/uart_test.h
         application/mode.c
         application/mode.h
+        application/fire.c
+        application/fire.h
 )
 
 # Add STM32CubeMX generated sources

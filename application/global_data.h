@@ -47,6 +47,7 @@ typedef struct
     volatile float shooter_speed_rpm; // 两只摩擦轮的公共目标转速，方向相反
     volatile uint8_t pitch_enabled;
     volatile uint8_t shooter_enabled;
+    volatile uint8_t shoot_mode; // 底盘摩擦轮开关，0停转，1旋转
     volatile uint8_t mode; // 0为失能，1为使能yaw,pitch
 } gimbal_data_t;
 

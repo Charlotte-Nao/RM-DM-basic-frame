@@ -10,6 +10,7 @@
 #include "../../application/motor.h"
 #include "../../application/move.h"
 #include "../../application/mode.h"
+#include "../../application/fire.h"
 #include "../../bus/can/can_send.h"
 
 void test_task(void)
@@ -19,13 +20,14 @@ void test_task(void)
     {
         osDelay(1U);
     }
-    // shooter_enable(); // 摩擦轮暂不使能
+    shooter_enable();
 
     for (;;) {
         if (global_data.imu_data.imu_ready != 0U)
         {
             mode_control();
             gimbal_send();
+            fire();
             move();
         }
 
