@@ -125,6 +125,8 @@ add_executable(${CMAKE_PROJECT_NAME}
         dsp/ContrarySolve/contrary_solve.h
         dsp/CRClimb/CR_climb.c
         dsp/CRClimb/CR_climb.h
+        dsp/fire/fire.c
+        dsp/fire/fire.h
 )
 
 # Add STM32CubeMX generated sources

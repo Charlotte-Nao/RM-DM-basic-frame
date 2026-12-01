@@ -3,6 +3,8 @@
 //
 
 #include "mode_control.h"
+
+#include "cmsis_os2.h"
 #include "../global_data.h"
 #include "../../device/motor/motor.h"
 #include "../../device/motor/motor_instance.h"
@@ -44,14 +46,14 @@ void mode_switch(void)
         global_data.mode2 = 5U;  // 起跳
     }
 
-    if (global_data.save_stage == 1U && global_data.remote_data.rc.reserved > 600 && global_data.last_stage == 0U)
-    {
-        global_data.climb_stage = 1U;  // 进入上台阶阶段
-    }
-    if (global_data.remote_data.rc.reserved < 400 )
-    {
-        global_data.climb_stage = 0U;
-    }
+    // if (global_data.save_stage == 1U && global_data.remote_data.rc.reserved > 600 && global_data.last_stage == 0U)
+    // {
+    //     global_data.climb_stage = 1U;  // 进入上台阶阶段
+    // }
+    // if (global_data.remote_data.rc.reserved < 400 )
+    // {
+    //     global_data.climb_stage = 0U;
+    // }
 
 }
 
@@ -63,6 +65,7 @@ void mode_control(void)
     {
     case 0U:
         send_all_disable();
+        shoot_disable();
         global_data.jump_stage = 0U;
         global_data.save_stage = 0U;
         global_data.climb_stage = 0U;
@@ -72,9 +75,11 @@ void mode_control(void)
         send_all_enable();
         global_data.jump_stage = 0U;
         global_data.climb_stage = 0U;
+        shoot_disable();
         break;
     case 2U:
-        start_jump();
+        // start_jump();
+        shoot_enable();
         break;
     default:
         break;
@@ -89,10 +94,24 @@ void mode_control(void)
     case 4U:
         break;
     case 5U:
-        jump_start();
+        // jump_start();
+        shoot_disable();
         break;
     default:
         break;
+    }
+
+    if (global_data.shoot_mode == 0U)
+    {
+        global_data.fire = 0U;
+    }
+    else if (global_data.remote_data.rc.reserved > 600)
+    {
+        global_data.fire = 1U;
+    }
+    else if (global_data.remote_data.rc.reserved < 400)
+    {
+        global_data.fire = 0U;
     }
 
     global_data.last_mode = global_data.mode;
@@ -171,14 +190,14 @@ void send_all_enable(void)
         // 云台Yaw使能由gimbal_chase处理，Pitch通过CAN同步。
         global_data.gimnbal_able = 1U;
 
-        // // MG4005E_STIR使能
-        // {
-        //     struct motor_device *mg4005e_stir = motor_get_device("MG4005E_STIR");
-        //     if (mg4005e_stir != NULL && mg4005e_stir->send_enable_cmd != NULL) {
-        //         mg4005e_stir->send_enable_cmd(mg4005e_stir);
-        //     }
-        //     osDelay(100U);
-        // }
+        // MG4005E_STIR使能
+        {
+            struct motor_device *mg4005e_stir = motor_get_device("MG4005E_STIR");
+            if (mg4005e_stir != NULL && mg4005e_stir->send_enable_cmd != NULL) {
+                mg4005e_stir->send_enable_cmd(mg4005e_stir);
+            }
+            osDelay(100U);
+        }
     }
 }
 void chassis_disable(void)
@@ -203,4 +222,14 @@ void save_start(void)
             save_pre();
         }
     }
+}
+
+void shoot_enable(void)
+{
+    global_data.shoot_mode = 1U;
+}
+
+void shoot_disable(void)
+{
+    global_data.shoot_mode = 0U;
 }

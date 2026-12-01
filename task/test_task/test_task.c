@@ -28,6 +28,7 @@
 #include "../../dsp/self_save/self_save.h"
 #include "../../dsp/TraceTracking/trace_tracking.h"
 #include "../../dsp/Gimbal/gimbal.h"
+#include "../../dsp/fire/fire.h"
 
 void test_task(void)
 {
@@ -76,6 +77,7 @@ void test_task(void)
         torque_send ();
 
         gimbal_select();
+        fire();
 
         osDelay(1);
     }

@@ -12,4 +12,6 @@ void send_all_enable(void);
 void chassis_disable(void);
 void start_jump(void);
 void save_start(void);
+void shoot_enable(void);
+void shoot_disable(void);
 #endif //DM_MODE_CONTROL_H
