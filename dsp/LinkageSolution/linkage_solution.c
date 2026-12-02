@@ -19,6 +19,9 @@
  * Jacobian 为L,phi0与phi1,4相关映射，未转化至电机
 **/
 
+//eg:LF_pos=7.1363 LB_pos=-3.3550 l_phi1=57.4463 l_phi4=-29.9223 l_phi0=13.7620 L_l=355.5
+// RF_pos=60.3142 RB_pos=72.3792 phi1=51.9526 r_phi4=-37.4221 r_phi0=7.2652 L_r=351.0
+
 // 安装零偏，单位 rad
 // phi4 = -25.10deg,phi1 = 52.90deg。L=37.7cm
 // l:offset =  1.1875 * phi_target - pos
@@ -72,8 +75,8 @@ void vmc_calculate(void)
     // 电机本身角度逆时针为正，角度本身转换
     lf_pos = - lf_pos;
     lb_pos = - lb_pos;
-    rf_pos = - rf_pos;
-    rb_pos = - rb_pos;
+    rf_pos = - rf_pos ;
+    rb_pos = - rb_pos ;
     lf_vel = - lf_vel;
     lb_vel = - lb_vel;
     rf_vel = - rf_vel;
@@ -91,6 +94,10 @@ void vmc_calculate(void)
     float l_phi4 = - lb_pos / transmission;
     float r_phi1 = rf_pos / transmission;
     float r_phi4 = rb_pos / transmission;
+
+    // 零位偏置调整
+    r_phi1 = r_phi1 + 50 * DEG_TO_RAD;
+    r_phi4 = r_phi4 + 50 * DEG_TO_RAD;
 
     l_beta =  (l_phi1 - l_phi4) / 2.0f;
     l_phi0 = (l_phi1 + l_phi4) / 2.0f;
