@@ -7,7 +7,7 @@
 #include "../../application/global_data.h"
 #include "../../device/motor/motor.h"
 
-float fire_speed_rpm = 60.0f; // 每秒一转
+float fire_speed_rpm = 1500.0f; // 每秒一转
 
 void fire(void)
 {

@@ -11,6 +11,10 @@
 #include "../../dsp/State/state.h"
 #include "../../dsp/LegLength/leg_length.h"
 #include <math.h>
+void stir_test(void)
+{
+
+}
 void gimbal_test(void)
 {
     struct uart_device *uart1 = uart_get_device("uart1_dma");
