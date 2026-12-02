@@ -127,6 +127,11 @@ add_executable(${CMAKE_PROJECT_NAME}
         dsp/CRClimb/CR_climb.h
         dsp/fire/fire.c
         dsp/fire/fire.h
+        protocol/i6x.c
+        protocol/i6x.c
+        protocol/i6x.h
+        remote/i6xControl.c
+        remote/i6xControl.h
 )
 
 # Add STM32CubeMX generated sources

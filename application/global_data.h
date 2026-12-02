@@ -24,6 +24,24 @@ typedef struct
         volatile uint32_t remote_update_tick;
         volatile uint8_t remote_ready;
     }rc;
+
+    struct
+    {
+        // CH1~CH4摇杆，CH5 VrA，CH6 VrB，范围-660~660
+        volatile int16_t ch1;
+        volatile int16_t ch2;
+        volatile int16_t ch3;
+        volatile int16_t ch4;
+        volatile int16_t ch5;
+        volatile int16_t ch6;
+        // CH7~CH10：SwA~SwD，上1、中0、下-1
+        volatile int8_t s1;
+        volatile int8_t s2;
+        volatile int8_t s3;
+        volatile int8_t s4;
+        volatile uint8_t failsafe; // 失控标志
+        volatile uint8_t frame_lost; // 丢帧标志
+    }i6x;
 } remote_data_t;
 
 // imu数据
