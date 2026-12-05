@@ -11,11 +11,11 @@
 // 串级初始参数等效为位置刚度25Nm/rad、速度阻尼2Nm/(rad/s)，后续实机调试。
 static const dm4310_pid_config_t dm4310_pitch_pid_config = {
     .position_pid = {
-        .kp = 12.5f, .ki = 0.0f, .kd = 0.0f,
+        .kp = 15.0f, .ki = 0.0f, .kd = 0.0f,
         .output_limit = DM4310_V_MAX,
     },
     .velocity_pid = {
-        .kp = 2.0f, .ki = 0.0f, .kd = 0.0f,
+        .kp = 1.0f, .ki = 0.0f, .kd = 0.0f,
         .output_limit = DM4310_T_MAX,
     },
 };
