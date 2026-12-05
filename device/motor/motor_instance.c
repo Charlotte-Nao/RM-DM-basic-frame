@@ -7,7 +7,7 @@
 #include "motor_internal.h"
 
 /* --------------------------- Static instances --------------------------- */
-// Pitch电机：CAN2，控制ID为0x55，反馈Master ID为0x66。
+// Pitch电机：CAN2，控制ID为0x05，反馈Master ID为0x66。
 // 串级初始参数等效为位置刚度25Nm/rad、速度阻尼2Nm/(rad/s)，后续实机调试。
 static const dm4310_pid_config_t dm4310_pitch_pid_config = {
     .position_pid = {

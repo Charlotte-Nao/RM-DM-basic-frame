@@ -33,8 +33,8 @@ void uart_task(void)
 
     for (;;)
     {
-        imu_test();
-        osDelay(100U);
+        // imu_test();
+        // osDelay(100U);
         gimbal_test();
 
         osDelay(100U);
