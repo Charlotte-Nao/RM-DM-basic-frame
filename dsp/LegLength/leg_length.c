@@ -65,10 +65,17 @@ void leg_pd(void)
         global_data.control_data.L_l = 0.35f;
         global_data.control_data.L_r = 0.35f;
     }
-    if (global_data.climb_stage == 3U || global_data.climb_stage == 4U || global_data.save_stage == 2U || global_data.save_stage == 3U)
+    if (global_data.climb_stage == 3U || global_data.climb_stage == 4U )
     {
 
         global_data.control_data.L_r = 0.13f;
+        global_data.control_data.L_l = 0.13f;
+    }
+    if (global_data.save_stage == 2U || global_data.save_stage == 3U)
+    {
+
+        global_data.control_data.L_r = 0.10f;
+        global_data.control_data.L_l = 0.10f;
     }
 
     // 设置腿长target，测试阶段设置为0.15m

@@ -13,8 +13,9 @@
 float steering_scale = 0.25f;
 float spinning_speed = 1.0f; // 小陀螺目标偏航角速度，rad/s
 float spinning_kp = 1.0f;
-float chase_yaw_offset = 0.0f; // 云台与底盘同向时的Yaw编码器角度，rad，待标定
-float chase_kp = 2.0f;
+float chase_yaw_offset = 1.57f; // 云台与底盘同向时的Yaw编码器角度，rad，待标定
+
+float chase_kp = 1.0f;
 float chase_kd = 0.5f;
 
 void chassis_chase(void)

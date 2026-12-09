@@ -95,9 +95,9 @@ void vmc_calculate(void)
     float r_phi1 = rf_pos / transmission;
     float r_phi4 = rb_pos / transmission;
 
-    // 零位偏置调整
-    r_phi1 = r_phi1 + 50 * DEG_TO_RAD;
-    r_phi4 = r_phi4 + 50 * DEG_TO_RAD;
+    // // 零位偏置调整
+    // r_phi1 = r_phi1 + 50 * DEG_TO_RAD;
+    // r_phi4 = r_phi4 + 50 * DEG_TO_RAD;
 
     l_beta =  (l_phi1 - l_phi4) / 2.0f;
     l_phi0 = (l_phi1 + l_phi4) / 2.0f;

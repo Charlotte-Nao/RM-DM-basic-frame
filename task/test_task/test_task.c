@@ -59,7 +59,7 @@ void test_task(void)
                 }
                 else
                 {
-                    // chassis_chase();
+                    chassis_chase();
                 }
             }
             climb();

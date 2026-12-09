@@ -10,10 +10,11 @@ void self_save()
 {
     if (global_data.self_stage == 2U )
     {
+        // phi0_pd(3.14f);
         global_data.control_data.T_w_l = 0.0f;
         global_data.control_data.T_w_r = 0.0f;
-        global_data.control_data.T_p_l = 0.0f;
-        global_data.control_data.T_p_r = 0.0f;
+        // global_data.control_data.T_p_l = 0.0f;
+        // global_data.control_data.T_p_r = 0.0f;
         if (global_data.middle_data.L_l < 0.20f && global_data.middle_data.L_r < 0.20f)
         {
             global_data.save_stage = 3U;
