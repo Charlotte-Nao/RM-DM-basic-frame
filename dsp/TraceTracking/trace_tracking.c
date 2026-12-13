@@ -42,12 +42,12 @@ void trace_tracking_calculate(void)
         struct motor_device *yaw_motor = motor_get_device("GM6020_YAW");
         float yaw_position = 0.0f;
         yaw_motor->get_status(yaw_motor, "POS", &yaw_position);
-        float relative_yaw = remainderf(yaw_position - chase_yaw_offset, TWO_PI);
-
+        // float relative_yaw = remainderf(yaw_position - chase_yaw_offset, TWO_PI);
+        float relative_yaw = remainderf(yaw_position - (-3.2f), TWO_PI);
         float forward_speed = target_x_dot;
         // 沿用原手动转向约定，ch0正值对应向右。
-        float right_speed = global_data.remote_data.rc.ch0 * speed / 660.0f;
-        target_x_dot = forward_speed * cosf(relative_yaw) + right_speed * sinf(relative_yaw);
+        float right_speed =   global_data.remote_data.rc.ch0 * speed / 660.0f;
+        target_x_dot = forward_speed * cosf(relative_yaw) - right_speed * sinf(relative_yaw);
     }
     // if (global_data.climb_stage == 2U || global_data.climb_stage == 3U || global_data.climb_stage == 4U)
     // {

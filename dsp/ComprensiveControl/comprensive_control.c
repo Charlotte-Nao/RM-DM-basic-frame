@@ -11,9 +11,7 @@
 #include <math.h>
 
 float steering_scale = 0.25f;
-float spinning_speed = 1.0f; // 小陀螺目标偏航角速度，rad/s
-float spinning_kp = 1.0f;
-float chase_yaw_offset = - 1.57f; // 云台与底盘同向时的Yaw编码器角度，rad，待标定
+float chase_yaw_offset = - 1.57f; // yaw电机零偏
 
 float chase_kp = 1.5f;
 float chase_kd = 0.5f;
@@ -43,9 +41,10 @@ void chassis_chase(void)
 
 void spinning_top(void)
 {
+    float spinning_speed = 10.0f; // 小陀螺角速度，rad/s
+    static  float spinning_kp = 1.0f;
     float torque = spinning_kp * (spinning_speed - global_data.imu_data.imu_yaw_dot_rad_s);
 
-    // 两轮前进为正，正偏航力矩由左轮减、右轮加形成。
     global_data.control_data.T_w_l -= torque / 2.0f;
     global_data.control_data.T_w_r += torque / 2.0f;
 }

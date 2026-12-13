@@ -23,23 +23,23 @@ void gimbal_test(void)
     yaw_motor->get_status(yaw_motor, "POS", &yaw_position);
 
     uart1->uart_printf(uart1,
-        "CAN3 TX[0x025]=%02X %02X %02X %02X %02X %02X %02X %02X\r\n"
-        "CAN3 RX[0x012]=%02X %02X %02X %02X %02X %02X %02X %02X\r\n"
-        // "RC ch0=%d ch1=%d ch2=%d ch3=%d gimbal_able=%u\r\n"
+        // "CAN3 TX[0x025]=%02X %02X %02X %02X %02X %02X %02X %02X\r\n"
+        // "CAN3 RX[0x012]=%02X %02X %02X %02X %02X %02X %02X %02X\r\n"
+        "RC ch0=%d ch1=%d ch2=%d ch3=%d gimbal_able=%u\r\n"
         "IMU yaw_deg=%.2f pitch_deg=%.2f roll_deg=%.2f\r\n"
         "YAW encoder_deg=%.2f\r\n"
         "CHASE e_deg=%.2f wz_deg_s=%.2f out=%.3f\r\n",
-        (unsigned int)global_data.gimbal_data.can_tx_data[0], (unsigned int)global_data.gimbal_data.can_tx_data[1],
-        (unsigned int)global_data.gimbal_data.can_tx_data[2], (unsigned int)global_data.gimbal_data.can_tx_data[3],
-        (unsigned int)global_data.gimbal_data.can_tx_data[4], (unsigned int)global_data.gimbal_data.can_tx_data[5],
-        (unsigned int)global_data.gimbal_data.can_tx_data[6], (unsigned int)global_data.gimbal_data.can_tx_data[7],
-        (unsigned int)global_data.gimbal_data.can_rx_data[0], (unsigned int)global_data.gimbal_data.can_rx_data[1],
-        (unsigned int)global_data.gimbal_data.can_rx_data[2], (unsigned int)global_data.gimbal_data.can_rx_data[3],
-        (unsigned int)global_data.gimbal_data.can_rx_data[4], (unsigned int)global_data.gimbal_data.can_rx_data[5],
-        (unsigned int)global_data.gimbal_data.can_rx_data[6], (unsigned int)global_data.gimbal_data.can_rx_data[7],
-        // (int)global_data.remote_data.rc.ch0, (int)global_data.remote_data.rc.ch1,
-        // (int)global_data.remote_data.rc.ch2, (int)global_data.remote_data.rc.ch3,
-        // (unsigned int)global_data.gimnbal_able,
+        // (unsigned int)global_data.gimbal_data.can_tx_data[0], (unsigned int)global_data.gimbal_data.can_tx_data[1],
+        // (unsigned int)global_data.gimbal_data.can_tx_data[2], (unsigned int)global_data.gimbal_data.can_tx_data[3],
+        // (unsigned int)global_data.gimbal_data.can_tx_data[4], (unsigned int)global_data.gimbal_data.can_tx_data[5],
+        // (unsigned int)global_data.gimbal_data.can_tx_data[6], (unsigned int)global_data.gimbal_data.can_tx_data[7],
+        // (unsigned int)global_data.gimbal_data.can_rx_data[0], (unsigned int)global_data.gimbal_data.can_rx_data[1],
+        // (unsigned int)global_data.gimbal_data.can_rx_data[2], (unsigned int)global_data.gimbal_data.can_rx_data[3],
+        // (unsigned int)global_data.gimbal_data.can_rx_data[4], (unsigned int)global_data.gimbal_data.can_rx_data[5],
+        // (unsigned int)global_data.gimbal_data.can_rx_data[6], (unsigned int)global_data.gimbal_data.can_rx_data[7],
+        (int)global_data.remote_data.rc.ch0, (int)global_data.remote_data.rc.ch1,
+        (int)global_data.remote_data.rc.ch2, (int)global_data.remote_data.rc.ch3,
+        (unsigned int)global_data.gimnbal_able,
         global_data.imu_data.imu_yaw_rad * RAD_TO_DEG,
         global_data.imu_data.imu_pitch_rad * RAD_TO_DEG,
         global_data.imu_data.imu_roll_rad * RAD_TO_DEG,

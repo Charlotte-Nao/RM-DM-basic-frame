@@ -27,12 +27,12 @@ void mode_switch(void)
     }
     else if (global_data.remote_data.rc.s1 == 3U)
     {
-        global_data.mode = 2U;  // 进入大跳模式！
+        global_data.mode = 2U;  // 进入发射模式！
     }
 
     if (global_data.remote_data.rc.s2 == 1U)
     {
-        global_data.mode2 = 3U;  // 底盘继电器强制断电
+        global_data.mode2 = 3U;  // 开始自救
         LED_PINK_SET();
     }
 
@@ -43,7 +43,7 @@ void mode_switch(void)
 
     else if (global_data.remote_data.rc.s2 == 3U)
     {
-        global_data.mode2 = 5U;  // 起跳
+        global_data.mode2 = 5U;  // 发射机构失能
     }
 
     // if (global_data.save_stage == 1U && global_data.remote_data.rc.reserved > 600 && global_data.last_stage == 0U)
@@ -63,21 +63,22 @@ void mode_control(void)
 
     switch (global_data.mode)
     {
-    case 0U:
+    case 0U:  // 全部失能
         send_all_disable();
         shoot_disable();
         global_data.jump_stage = 0U;
         global_data.save_stage = 0U;
         global_data.climb_stage = 0U;
         global_data.self_stage = 0U;
+        global_data.spining_mode = 0U;
         break;
-    case 1U:
+    case 1U:  // 使能底盘与云台
         send_all_enable();
         global_data.jump_stage = 0U;
         global_data.climb_stage = 0U;
         shoot_disable();
         break;
-    case 2U:
+    case 2U: //使能发射摩擦轮
         // start_jump();
         shoot_enable();
         break;
@@ -87,15 +88,18 @@ void mode_control(void)
 
     switch (global_data.mode2)
     {
-    case 3U:
+    case 3U: // 自救
         // chassis_disable();   //底盘完全断电
         save_start();
+        global_data.spining_mode = 0U;
         break;
-    case 4U:
+    case 4U:  // 空闲
+        global_data.spining_mode = 0U;
         break;
     case 5U:
         // jump_start();
-        shoot_disable();
+        // shoot_disable();
+        global_data.spining_mode = 1U;
         break;
     default:
         break;
