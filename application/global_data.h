@@ -62,6 +62,9 @@ typedef struct
     volatile uint8_t gimbal_yaw_ready; // 已收到云台Yaw反馈
     volatile uint8_t can_tx_data[8]; // 最近成功入队的CAN3板间0x025报文
     volatile uint8_t can_rx_data[8]; // 最近收到的CAN3板间0x012报文
+    volatile float chase_error_rad; // 跟随计算使用的相对角误差
+    volatile float chase_yaw_dot_rad_s; // 跟随计算使用的底盘偏航角速度
+    volatile float chase_torque; // 跟随叠加的差动力矩
 }gimbal_data_t;
 
 typedef struct {
