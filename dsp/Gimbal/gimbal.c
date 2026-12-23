@@ -24,6 +24,15 @@ void gimbal_chase(void)
     int16_t ch3 = global_data.remote_data.rc.ch3;
     struct motor_device *yaw_motor = motor_get_device("GM6020_YAW");
 
+    if (ch2 > -20 && ch2 < 20)
+    {
+        ch2 = 0;
+    }if (ch3 > -20 && ch3 < 20)
+    {
+        ch3 = 0;
+    }
+
+
     uint8_t able = (global_data.gimnbal_able == 1U) ? 1U : 0U;
     if (able != last_able)
     {

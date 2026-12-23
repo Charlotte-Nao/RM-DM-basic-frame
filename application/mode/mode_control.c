@@ -46,14 +46,15 @@ void mode_switch(void)
         global_data.mode2 = 5U;  // 发射机构失能
     }
 
-    // if (global_data.save_stage == 1U && global_data.remote_data.rc.reserved > 600 && global_data.last_stage == 0U)
-    // {
-    //     global_data.climb_stage = 1U;  // 进入上台阶阶段
-    // }
-    // if (global_data.remote_data.rc.reserved < 400 )
-    // {
-    //     global_data.climb_stage = 0U;
-    // }
+    if (global_data.shoot_mode == 0U && global_data.save_stage == 1U && global_data.remote_data.rc.reserved > 600 && global_data.last_stage == 0U)
+    {
+        global_data.climb_stage = 1U;  // 进入上台阶阶段
+    }
+    if (global_data.remote_data.rc.reserved < 400 )
+    {
+        global_data.climb_stage = 0U;
+    }
+
 
 }
 
@@ -75,7 +76,7 @@ void mode_control(void)
     case 1U:  // 使能底盘与云台
         send_all_enable();
         global_data.jump_stage = 0U;
-        global_data.climb_stage = 0U;
+        // global_data.climb_stage = 0U;
         shoot_disable();
         break;
     case 2U: //使能发射摩擦轮
