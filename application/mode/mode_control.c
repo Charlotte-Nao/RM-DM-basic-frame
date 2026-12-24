@@ -114,7 +114,11 @@ void mode_control(void)
     {
         global_data.fire = 1U;
     }
-    else if (global_data.remote_data.rc.reserved < 400)
+    else if (global_data.remote_data.rc.reserved < -600)
+    {
+        global_data.fire = 2U;
+    }
+    else if (global_data.remote_data.rc.reserved > -400 && global_data.remote_data.rc.reserved < 400)
     {
         global_data.fire = 0U;
     }

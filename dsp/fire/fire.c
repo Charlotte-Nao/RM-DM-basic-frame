@@ -18,5 +18,9 @@ void fire(void)
     {
         speed = fire_speed_rpm * 6.0f; // rpm转为驱动接口的度/秒
     }
+    else if (global_data.fire == 2U)
+    {
+        speed = -fire_speed_rpm * 0.1f * 6.0f;
+    }
     motor->set_target(motor, 1, speed);
 }
