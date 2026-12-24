@@ -62,8 +62,8 @@ void leg_pd(void)
     }
     if (global_data.climb_stage == 1U || global_data.climb_stage == 2U)
     {
-        global_data.control_data.L_l = 0.35f;
-        global_data.control_data.L_r = 0.35f;
+        global_data.control_data.L_l = 0.30f;
+        global_data.control_data.L_r = 0.30f;
     }
     if (global_data.climb_stage == 3U || global_data.climb_stage == 4U )
     {
