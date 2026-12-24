@@ -11,10 +11,23 @@
 #include <math.h>
 
 float steering_scale = 0.25f;
-float chase_yaw_offset = - 1.57f; // yaw电机零偏
+float steering_speed = 2.5f; // ch0满杆对应的整车目标角速度，rad/s
+float chase_yaw_offset = 0.0f; // yaw电机零偏
 
 float chase_kp = 1.5f;
 float chase_kd = 0.5f;
+
+float steering_yaw_rate(void)
+{
+    int16_t ch0 = global_data.remote_data.rc.ch0;
+    if (global_data.spining_mode == 1U || (ch0 > -20 && ch0 < 20))
+    {
+        return 0.0f;
+    }
+
+    // 沿用原手动转向方向：ch0正值使左轮加、右轮减。
+    return -ch0 / 660.0f * steering_speed;
+}
 
 void chassis_chase(void)
 {
@@ -29,7 +42,8 @@ void chassis_chase(void)
     // 沿用云台控制中编码器与世界Yaw同向的定义。
     float yaw_error = remainderf( - position + chase_yaw_offset, TWO_PI);
     float yaw_rate = global_data.imu_data.imu_yaw_dot_rad_s;
-    float torque = chase_kp * yaw_error - chase_kd * yaw_rate;
+    float yaw_rate_set = steering_yaw_rate();
+    float torque = chase_kp * yaw_error + chase_kd * (yaw_rate_set - yaw_rate);
 
     global_data.gimbal_data.chase_error_rad = yaw_error;
     global_data.gimbal_data.chase_yaw_dot_rad_s = yaw_rate;

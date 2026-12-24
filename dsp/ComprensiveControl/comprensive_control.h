@@ -11,6 +11,7 @@ void pos_send(void);
 void torque_send(void);
 void equalize_phi0(void);
 void steering_control(void);
+float steering_yaw_rate(void);
 void chassis_chase(void);
 void equalize_roll(void);
 void spinning_top(void);

@@ -8,6 +8,7 @@
 #include "../../device/motor/motor.h"
 #include "../../bus/can/can_send.h"
 #include "../math.h"
+#include "../ComprensiveControl/comprensive_control.h"
 #include "cmsis_os2.h"
 #include <math.h>
 
@@ -68,8 +69,9 @@ void gimbal_chase(void)
     float dt = (float)(now_tick - last_tick) / (float)osKernelGetTickFreq();
     last_tick = now_tick;
 
-    // 沿用参考工程方向，摇杆控制世界系Yaw目标的变化速度。
-    yaw_target = remainderf(yaw_target - ch2 / 660.0f * yaw_speed * dt, TWO_PI);
+    // ch0同步整车转向，ch2单独改变云台方向；小陀螺时不叠加ch0。
+    float yaw_rate_set = steering_yaw_rate() - ch2 / 660.0f * yaw_speed;
+    yaw_target = remainderf(yaw_target + yaw_rate_set * dt, TWO_PI);
     float yaw_error = remainderf(yaw_target - yaw, TWO_PI);
     float yaw_position = 0.0f;
     yaw_motor->get_status(yaw_motor, "POS", &yaw_position);
